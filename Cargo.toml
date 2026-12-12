@@ -97,8 +97,10 @@ chacha20poly1305 = { version = "0.11.0", default-features = false, features = [
     "alloc",
     "getrandom",
     "rand_core",
+    "zeroize",
 ], optional = true }
 memsafe = { version = "1.0.5", optional = true }
+zeroize = { version = "1.8", default-features = false, optional = true }
 chacha20 = { version = "0.10.2", default-features = false, optional = true }
 base64 = { version = "0.23.1", default-features = false, features = [
     "std",
@@ -224,7 +226,7 @@ dhat-heap = ["dep:dhat"]
 memory-cache = ["dep:moka"]
 redis-cache = ["dep:redis", "dep:base64"]
 compress-cache-results = ["dep:async-compression", "dep:cfg-if"]
-encrypt-cache-results = ["dep:chacha20poly1305", "dep:chacha20", "dep:memsafe"]
+encrypt-cache-results = ["dep:chacha20poly1305", "dep:chacha20", "dep:memsafe", "dep:zeroize"]
 cec-cache-results = ["compress-cache-results", "encrypt-cache-results"]
 experimental-io-uring = ["xitca-web/file-io-uring", "tokio-uring-xitca"]
 use-non-static-synonyms-search = ["thesaurus"]
