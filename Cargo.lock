@@ -2367,6 +2367,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "memsafe"
+version = "1.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3f22600580b9bb18fdfae45a10f1150a3710c11c4210dee93769cc0298fbd6a0"
+dependencies = [
+ "libc",
+ "winapi 0.3.9",
+]
+
+[[package]]
 name = "mimalloc"
 version = "0.1.52"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4940,6 +4950,7 @@ dependencies = [
  "lightningcss",
  "log",
  "maud",
+ "memsafe",
  "mimalloc",
  "minify-js",
  "mlua",

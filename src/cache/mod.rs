@@ -108,31 +108,19 @@ trait Cacher: Send + Sync {
     ))]
     async fn encrypt_or_decrypt_results(
         &self,
-        mut bytes: Vec<u8>,
+        bytes: Vec<u8>,
         encrypt: bool,
     ) -> CacheResult<Vec<u8>> {
-        use chacha20poly1305::{
-            ChaCha20Poly1305, Key, KeyInit, Nonce,
-            aead::{Aead, Generate},
-        };
+        use chacha20poly1305::{Nonce, aead::Generate};
 
         Ok(
             tokio::task::spawn_blocking(move || -> CacheResult<Vec<u8>> {
-                let cipher = CIPHER.get_or_init(|| ChaCha20Poly1305::new(&Key::generate()));
-
-                let encryption_key = ENCRYPTION_KEY.get_or_init(Nonce::generate);
-
-                bytes = if encrypt {
-                    cipher
-                        .encrypt(encryption_key, bytes.as_ref())
-                        .map_err(|_| CacheError::EncryptionError)?
-                } else {
-                    cipher
-                        .decrypt(encryption_key, bytes.as_ref())
-                        .map_err(|_| CacheError::EncryptionError)?
-                };
-
-                Ok(bytes)
+                let nonce = ENCRYPTION_KEY.get_or_init(Nonce::generate);
+                let mut guard = cache_cipher()
+                    .lock()
+                    .unwrap_or_else(|poisoned| poisoned.into_inner());
+                encryption::apply(&mut guard, nonce, bytes.as_ref(), encrypt)
+                    .map_err(|_| CacheError::EncryptionError)
             })
             .await
             .map_err(|_| CacheError::EncryptionError)??,
