@@ -492,6 +492,7 @@ dependencies = [
  "cipher 0.5.2",
  "cpufeatures 0.3.1",
  "rand_core 0.10.1",
+ "zeroize",
 ]
 
 [[package]]
@@ -504,6 +505,7 @@ dependencies = [
  "chacha20",
  "cipher 0.5.2",
  "poly1305",
+ "zeroize",
 ]
 
 [[package]]
@@ -2364,6 +2366,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "043175f069eda7b85febe4a74abbaeff828d9f8b448515d3151a14a3542811aa"
 dependencies = [
  "autocfg 1.5.1",
+]
+
+[[package]]
+name = "memsafe"
+version = "1.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3f22600580b9bb18fdfae45a10f1150a3710c11c4210dee93769cc0298fbd6a0"
+dependencies = [
+ "libc",
+ "winapi 0.3.9",
 ]
 
 [[package]]
@@ -4940,6 +4952,7 @@ dependencies = [
  "lightningcss",
  "log",
  "maud",
+ "memsafe",
  "mimalloc",
  "minify-js",
  "mlua",
@@ -4959,6 +4972,7 @@ dependencies = [
  "tokio-uring-xitca",
  "tower-http 0.7.1",
  "xitca-web",
+ "zeroize",
 ]
 
 [[package]]
